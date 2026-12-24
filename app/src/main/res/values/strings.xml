@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Lướt Bằng Mắt</string>
+    <string name="service_description">Dùng camera trước để nhận ánh mắt và cử chỉ khuôn mặt, rồi vuốt hoặc chạm thay bạn. Hình ảnh được xử lý ngay trên máy và không được lưu. App không đọc nội dung màn hình.</string>
+</resources>

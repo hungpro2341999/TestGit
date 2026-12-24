@@ -1,0 +1,20 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    if: github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: 8.14.3 }
+      - run: gradle testDebugUnitTest assembleDebug --stacktrace
+      - run: cp app/build/outputs/apk/debug/app-debug.apk LuotBangMat.apk
+      - run: gh release create "build-${{ github.run_number }}-${{ github.run_attempt }}" LuotBangMat.apk --title "Luot Bang Mat ${{ github.run_number }}" --notes "Tai LuotBangMat.apk ve dien thoai de cai." --target "$GITHUB_SHA"
+        env: { GH_TOKEN: "${{ github.token }}" }
